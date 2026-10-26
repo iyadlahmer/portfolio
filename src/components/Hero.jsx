@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Mail, Terminal, MapPin, CheckCircle2, ChevronRight, Activity } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 import FadeIn from './FadeIn';
 
@@ -142,7 +142,7 @@ export default function Hero() {
                     rel="noreferrer"
                     aria-label="GitHub Profile"
                     className="p-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
-                    title="GitHub Profile"
+                    title="GitHub: iyadlahmer25-ux"
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>
@@ -152,9 +152,19 @@ export default function Hero() {
                     rel="noreferrer"
                     aria-label="LinkedIn Profile"
                     className="p-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
-                    title="LinkedIn Profile"
+                    title="LinkedIn: Iyad Lahmer"
                   >
                     <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={personal.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram Profile"
+                    className="p-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
+                    title="Instagram: @iyad.Lahmer"
+                  >
+                    <InstagramIcon className="w-4 h-4" />
                   </a>
                 </div>
               </div>

@@ -8,9 +8,10 @@ export const portfolioData = {
       "I'm a Computer Science student focused on backend development, learning to build reliable APIs and understand the systems behind modern web applications. I enjoy solving problems, exploring how things work, and turning what I learn into practical projects.",
     location: "Algeria",
     university: "3rd-Year Computer Science Bachelor's Student",
-    email: "your.email@example.com",
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourusername",
+    email: "iyadlahmer25@gmail.com",
+    github: "https://github.com/iyadlahmer25-ux",
+    instagram: "https://instagram.com/iyad.Lahmer",
+    linkedin: "https://www.linkedin.com/in/iyad-lahmer",
     ctaPrimary: { label: "Explore My Projects", href: "#projects" },
     ctaSecondary: { label: "Get In Touch", href: "#contact" },
   },
@@ -202,7 +203,7 @@ describe('/api/genres', () => {
 });`
         }
       ],
-      githubUrl: "https://github.com/yourusername/vidly-api",
+      githubUrl: "https://github.com/iyadlahmer25-ux/vidly-api",
       liveDemoNote: "Learning API project — primarily run locally or through automated test suites."
     }
   ],

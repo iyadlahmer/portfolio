@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Mail, MapPin, Send, Copy, Check, MessageSquare } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
 import FadeIn from './FadeIn';
 
@@ -125,6 +125,7 @@ export default function Contact() {
                     rel="noreferrer"
                     className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
                     aria-label="GitHub Profile"
+                    title="GitHub: iyadlahmer25-ux"
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>
@@ -134,8 +135,19 @@ export default function Contact() {
                     rel="noreferrer"
                     className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
                     aria-label="LinkedIn Profile"
+                    title="LinkedIn: Iyad Lahmer"
                   >
                     <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={personal.instagram}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-50 dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
+                    aria-label="Instagram Profile"
+                    title="Instagram: @iyad.Lahmer"
+                  >
+                    <InstagramIcon className="w-4 h-4" />
                   </a>
                 </div>
               </div>
