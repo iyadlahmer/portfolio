@@ -11,7 +11,7 @@ export const portfolioData = {
     email: "iyadlahmer25@gmail.com",
     github: "https://github.com/iyadlahmer25-ux",
     instagram: "https://instagram.com/iyad.Lahmer",
-    linkedin: "https://www.linkedin.com/in/iyad-lahmer",
+    linkedin: "https://www.linkedin.com/in/lahmer-iyad-a92890293/",
     ctaPrimary: { label: "Explore My Projects", href: "#projects" },
     ctaSecondary: { label: "Get In Touch", href: "#contact" },
   },
