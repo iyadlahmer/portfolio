@@ -2,7 +2,7 @@
 
 Personal developer portfolio showcasing my full-stack web applications, backend systems, and programmatic coding content. Built with React 19, Vite 8, and Tailwind CSS 4, and configured for Vercel deployment.
 
-**Live Site:** [Add your Vercel URL](https://iyad-lahmer.vercel.app/)
+**Live Site:** [https://iyad-lahmer.vercel.app/](https://iyad-lahmer.vercel.app/)
 
 ---
 
