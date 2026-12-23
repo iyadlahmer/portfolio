@@ -13,7 +13,7 @@ A full-stack editorial clothing storefront engineered as a TypeScript monorepo w
 
 * **Highlights:** Tokenized light/dark design system, editorial bento-grid layout, interactive category filtering, quick-view product modals, slide-over shopping bag with transactional checkout, wishlist persistence, and automated E2E testing.
 * **Tech Stack:** Next.js 16, React 19, TypeScript, Express, MongoDB / Mongoose (`rs0` replica set), Zod, Argon2, JWT, Vitest, Playwright.
-* **Links:** [GitHub Repo](https://github.com/iyadlahmer/sable-and-loom) · [Live Demo](#)
+* **Links:** [GitHub Repo](https://github.com/iyadlahmer/sable-and-loom) · [Live Demo](https://sable-and-loom-eight.vercel.app)
 
 ### 2. Vidly — Movie Rental Backend API
 A structured Node.js REST API for managing movies, genres, customers, authentication, and atomic rental workflows.
@@ -44,7 +44,7 @@ Short-form educational programming videos built programmatically in code to expl
 
 ```bash
 # Clone the repository
-git clone [https://github.com/iyadlahmer25-ux/portfolio.git](https://github.com/iyadlahmer25-ux/portfolio.git)
+git clone https://github.com/iyadlahmer/portfolio.git
 cd portfolio
 
 # Install dependencies
