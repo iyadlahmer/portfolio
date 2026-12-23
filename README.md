@@ -66,7 +66,6 @@ npm run dev
 
 ## Connect
 
-* **GitHub:** [iyadlahmer25-ux](https://github.com/iyadlahmer25-ux)
-* **LinkedIn:** [Add LinkedIn URL](#)
-* **Instagram:** [Add Instagram URL](#)
+* **GitHub:** [iyadlahmer](https://github.com/iyadlahmer)
+* **LinkedIn:** [iyadlahmer](https://www.linkedin.com/in/iyad-dbs-353a22408/)
 * **Email:** [iyadlahmer2006@gmail.com](mailto:iyadlahmer2006@gmail.com)
