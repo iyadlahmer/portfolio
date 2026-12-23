@@ -252,12 +252,12 @@ export default function Hero() {
                 </div>
 
                 {/* Footnote Bar */}
-                <div className="px-3.5 py-2 bg-[#161b22] border-t border-[#21262d] text-[11px] text-slate-400 flex items-center justify-between">
-                  <span className="flex items-center gap-1.5 text-slate-400">
-                    <Activity className="w-3 h-3 text-emerald-400" />
-                    REST API Architecture with Express & MongoDB
+                <div className="px-3.5 py-2 bg-[#161b22] border-t border-[#21262d] text-[11px] text-slate-400 flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5 text-slate-400 whitespace-nowrap">
+                    <Activity className="w-3 h-3 text-emerald-400 shrink-0" />
+                    Sable &amp; Loom API · rs0
                   </span>
-                  <span className="text-slate-500">TypeScript · Express · MongoDB</span>
+                  <span className="text-slate-500 whitespace-nowrap">TypeScript · Express · MongoDB</span>
                 </div>
 
               </div>
