@@ -10,6 +10,7 @@ export const portfolioData = {
     university: "3rd-Year Computer Science Bachelor's Student",
     email: "iyadlahmer25@gmail.com",
     github: "https://github.com/iyadlahmer",
+    portfolioRepo: "https://github.com/iyadlahmer/portfolio",
     instagram: "https://instagram.com/iyad.Lahmer",
     linkedin: "https://www.linkedin.com/in/lahmer-iyad-a92890293/",
     ctaPrimary: { label: "Explore My Projects", href: "#projects" },
@@ -52,9 +53,9 @@ export const portfolioData = {
         name: "Backend Development",
         description: "Core architectural stack for web services and APIs",
         items: [
-          { name: "Node.js", status: "Actively Learning", note: "Event loop, asynchronous I/O, CommonJS & ES modules" },
-          { name: "Express.js", status: "Actively Learning", note: "REST routing, middleware pipelines, error handlers" },
-          { name: "RESTful API Design", status: "Hands-on", note: "HTTP verbs, status codes, resource endpoints" }
+          { name: "Node.js", status: "Hands-on", note: "Event loop, async I/O, npm-workspaces monorepos, layered services" },
+          { name: "Express.js", status: "Hands-on", note: "REST routing, middleware pipelines, controller/service/repository separation" },
+          { name: "RESTful API Design", status: "Hands-on", note: "HTTP semantics, status codes, ETag/304 caching, structured error contracts" }
         ]
       },
       {
@@ -62,8 +63,8 @@ export const portfolioData = {
         name: "Databases & Data Modeling",
         description: "Data persistence, schema design, and query basics",
         items: [
-          { name: "MongoDB", status: "Hands-on", note: "Document store, collections, CRUD operations" },
-          { name: "Mongoose", status: "Hands-on", note: "Schema definition, validations, relations with ObjectId" },
+          { name: "MongoDB", status: "Hands-on", note: "Document modeling, Replica Set ACID transactions (withTransaction), indexes" },
+          { name: "Mongoose", status: "Hands-on", note: "Schemas, ObjectId relations, atomic updates, keyset cursor pagination" },
           { name: "SQL & Relational DBs", status: "Academic Study", note: "Relational modeling, normalization, basic queries" }
         ]
       },
@@ -72,12 +73,11 @@ export const portfolioData = {
         name: "Authentication, Validation & Testing",
         description: "Security and testing tools used in practical learning projects",
         items: [
-          { name: "JWT (JSON Web Tokens)", status: "Hands-on", note: "Stateless authentication, claims, verification middleware" },
-          { name: "bcrypt", status: "Hands-on", note: "Cryptographic password hashing and salt generation" },
-          { name: "Joi", status: "Hands-on", note: "Payload schema validation and sanitization" },
-          { name: "Jest", status: "Hands-on", note: "Unit testing, assertions, test runners" },
-          { name: "Supertest", status: "Hands-on", note: "End-to-end HTTP integration testing for API routes" },
-          { name: "Winston", status: "Hands-on", note: "Structured application logging and error reporting" }
+          { name: "Argon2id & bcrypt", status: "Hands-on", note: "Memory-hard password hashing, timing-safe dummy checks, lockout guards" },
+          { name: "JWT & Refresh Rotation", status: "Hands-on", note: "HttpOnly cookie sessions, SHA-256 hashed refresh tokens, replay family revocation" },
+          { name: "Zod 4 & Joi", status: "Hands-on", note: "Shared monorepo runtime validation and strict payload sanitization" },
+          { name: "Vitest, Jest & Supertest", status: "Hands-on", note: "Automated unit and HTTP integration suites with transaction rollback tests" },
+          { name: "Pino & Winston", status: "Hands-on", note: "Structured JSON logging with automatic redaction of cookies, tokens, and hashes" }
         ]
       },
       {
@@ -85,7 +85,8 @@ export const portfolioData = {
         name: "Programming Languages & Web",
         description: "Languages studied academically and actively practiced",
         items: [
-          { name: "JavaScript (ES6+)", status: "Actively Learning", note: "Promises, async/await, closures, modern syntax" },
+          { name: "TypeScript (Strict)", status: "Hands-on", note: "Shared monorepo contracts, strict null checks, end-to-end type safety" },
+          { name: "JavaScript (ES6+)", status: "Hands-on", note: "Promises, async/await, closures, ESM & CommonJS modules" },
           { name: "C++", status: "Academic Study", note: "Memory concepts, pointers, OOP fundamentals" },
           { name: "Java", status: "Academic Study", note: "Classes, interfaces, inheritance, object design" },
           { name: "Python", status: "Academic Study", note: "Basic scripting, algorithmic problem solving" },
@@ -109,11 +110,222 @@ export const portfolioData = {
 
   projects: [
     {
+      id: "sable-and-loom",
+      title: "Sable & Loom — Full-Stack Apparel Commerce Monorepo",
+      subtitle: "TypeScript monorepo pairing an ACID-transactional Express & MongoDB backend with a Next.js 16 storefront.",
+      stackLabel: "TypeScript Monorepo · Express 4 + Mongoose 9 + Next.js 16",
+      status: "Deployed Showcase · Full-Stack & Backend Architecture",
+      statusType: "active",
+      liveUrl: "https://sable-and-loom-eight.vercel.app",
+      githubUrl: "https://github.com/iyadlahmer/sable-and-loom",
+      githubLabel: "Source Repository",
+      repoVisibilityNote: "Private repository on @iyadlahmer (code walkthrough & live demo below)",
+      context: "Built as an end-to-end engineering project in an npm-workspaces monorepo (@sable/shared, @sable/api, @sable/web) to practice production-grade authentication security, multi-document database transactions, and shared runtime validation.",
+      howItWorks:
+        "@sable/shared defines a single source of truth of Zod 4 schemas and TypeScript types shared by both backend and frontend. Visitors browse multi-variant garments (size, colorway swatch, SKU, stock), manage a guest or signed-in bag via HttpOnly cookies (with automatic guest-to-user cart merging on login), and check out through an atomic MongoDB replica-set transaction. On Vercel, the storefront runs a zero-database showcase mode (localStorage-persisted bag & wishlist against the 10-piece catalog) so reviewers and interviewers can test the UI immediately.",
+      preview: {
+        screenshot: "/previews/sable-storefront.png",
+        domain: "sable-and-loom-eight.vercel.app",
+        sampleItems: [
+          {
+            name: "Kestrel Double-Faced Overcoat",
+            category: "Outerwear",
+            price: "$890",
+            meta: "620gsm Biella Virgin Wool · 7 SKU variants",
+            image: "/previews/sable-kestrel.webp"
+          },
+          {
+            name: "Marrow Cashmere Saddle Knit",
+            category: "Knitwear",
+            price: "$440",
+            meta: "4-Ply Scottish Cashmere · 7 SKU variants",
+            image: "/previews/sable-marrow.webp"
+          },
+          {
+            name: "Verge Unstructured Atelier Blazer",
+            category: "Tailoring",
+            price: "$680",
+            meta: "High-Twist Wool-Silk · 6 SKU variants",
+            image: "/previews/sable-verge.webp"
+          }
+        ]
+      },
+      technologies: [
+        "TypeScript 5.9",
+        "Node.js",
+        "Express 4",
+        "MongoDB (Replica Set)",
+        "Mongoose 9",
+        "Argon2id",
+        "JWT + Refresh Rotation",
+        "Zod 4",
+        "Pino",
+        "Helmet",
+        "Vitest & Supertest",
+        "Next.js 16",
+        "React 19"
+      ],
+      backendDeepDive: [
+        {
+          title: "Dual-Token Cookie Auth & Replay Family Revocation",
+          file: "apps/api/src/services/auth.service.ts",
+          details:
+            "Passwords are hashed with Argon2id (19 MiB memory cost, timeCost: 2), with constant-work dummy hashing on unknown emails to mitigate timing enumeration and a 15-minute lockout after 5 failed attempts. Sessions pair a short-lived HS256 JWT access cookie (sable_access, 15m) with a 48-byte opaque refresh cookie (sable_refresh, scoped to /api/auth, HttpOnly, Secure, SameSite=Lax) stored only as a SHA-256 hash. Every refresh rotates the token inside a familyId; replaying any previously rotated token immediately revokes the entire token family."
+        },
+        {
+          title: "ACID Multi-Document Checkout & Deadlock Prevention",
+          file: "apps/api/src/services/order.service.ts",
+          details:
+            "Checkout executes inside a MongoDB rs0 replica-set transaction (session.withTransaction). Cart items are deterministically sorted by variantId before acquiring document locks to prevent cross-transaction deadlocks under concurrent orders. Each SKU runs a conditional atomic update (stock: { $gte: quantity }, $inc: { stock: -quantity }); if any SKU falls short, the service throws a structured 409 INSUFFICIENT_STOCK error (with exact sku, requested, available) and rolls back the entire transaction cleanly."
+        },
+        {
+          title: "Guest-to-User Cart Merge, Keyset Pagination & ETag Caching",
+          file: "cart.service.ts · product.repository.ts",
+          details:
+            "Anonymous shoppers receive an opaque sable_guest_cart cookie whose items merge atomically into their user cart upon registration or sign-in (clamped to live SKU stock). Catalog queries escape regex input against ReDoS/injection, support both offset and Base64URL compound cursor pagination ({ sortValue, _id } tie-breaker), and emit weak ETag headers for 304 Not Modified conditional caching."
+        },
+        {
+          title: "Defense-in-Depth Middleware & Replica-Set Integration Suite",
+          file: "app.ts · tests/api.integration.test.ts",
+          details:
+            "Layered Router → validateRequest(Zod) → Controller → Service → Repository pipeline hardened with Helmet (CSP, HSTS, CORP), allowlisted CORS, tiered rate limits (10 req/window on /api/auth/*, 180 req/window on /api/*), and Pino JSON logging with automatic redaction of cookies, headers, hashes, and tokens. Verified by 7 end-to-end Vitest + Supertest suites covering cookie flags, replay detection, rate limiting, ETag 304, guest cart merge, concurrent out-of-stock rollback, IDOR prevention, and admin RBAC."
+        }
+      ],
+      frontendSummary: [
+        "Next.js 16 App Router & React 19: Server-rendered catalog and garment detail pages with JSON-LD Product/BreadcrumbList schema, responsive AVIF/WebP <picture> art direction, and CSS Modules tokenized for light/dark editorial themes.",
+        "CSP Nonces & Runtime Contract Verification: Per-request cryptographic CSP nonces (src/proxy.ts) and a typed apiClient that queues concurrent 401 responses behind a single silent /api/auth/refresh flight and validates every response against @sable/shared Zod schemas.",
+        "Zero-Database Vercel Showcase Mode: Live preview on Vercel backed by the built-in 10-garment catalog and localStorage cart/wishlist persistence so visitors can explore without backend cold starts or database setup."
+      ],
+      codeSnippets: [
+        {
+          label: "ACID Checkout Transaction",
+          filename: "apps/api/src/services/order.service.ts",
+          runtime: "TypeScript · Mongoose Transaction",
+          code: `await session.withTransaction(async () => {
+  const cart = await cartRepository.findByOwner({ kind: 'user', userId }, session);
+  const cartItems = await cartRepository.findCartItems(cart._id, session);
+  if (cartItems.length === 0) {
+    throw new AppError(400, 'CART_EMPTY', 'Your garment bag is empty');
+  }
+
+  // Deterministic sort by variantId prevents cross-transaction lock contention
+  const sortedItems = [...cartItems].sort((a, b) =>
+    a.variantId.toString().localeCompare(b.variantId.toString())
+  );
+
+  for (const cartItem of sortedItems) {
+    const decremented = await productRepository.decrementStockIfAvailable(
+      cartItem.variantId,
+      cartItem.quantity,
+      session
+    );
+
+    if (!decremented) {
+      throw new AppError(409, 'INSUFFICIENT_STOCK', \`Insufficient stock for \${garmentName}\`, {
+        variantId: cartItem.variantId.toString(),
+        sku: skuLabel,
+        requested: cartItem.quantity,
+        available,
+      });
+    }
+    // ...compute lineTotal from authoritative Product.price inside session
+  }
+
+  const { order, items } = await orderRepository.createInSession(payload, session);
+  await cartRepository.clearCartItems(cart._id, session);
+  createdOrder = toOrder(order, items);
+});`
+        },
+        {
+          label: "Refresh Replay Detection",
+          filename: "apps/api/src/services/auth.service.ts",
+          runtime: "TypeScript · Argon2id & Token Family",
+          code: `async refresh(rawRefreshToken: string) {
+  const tokenHash = hashOpaqueToken(rawRefreshToken); // SHA-256 hex digest
+  const existing = await refreshTokenRepository.findByTokenHash(tokenHash);
+
+  if (!existing) {
+    throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Session refresh token is invalid');
+  }
+
+  if (existing.revokedAt !== null) {
+    // Token reuse detected — revoke entire token family immediately
+    await refreshTokenRepository.revokeFamily(existing.familyId);
+    throw new AppError(401, 'REFRESH_TOKEN_REUSED', 'Session was revoked due to token replay');
+  }
+
+  if (existing.expiresAt.getTime() <= Date.now()) {
+    await refreshTokenRepository.revokeByTokenHash(tokenHash);
+    throw new AppError(401, 'REFRESH_TOKEN_EXPIRED', 'Session refresh token has expired');
+  }
+
+  const user = await userRepository.findById(existing.userId);
+  const { accessToken, refreshToken } = await issueTokenPair(user, existing.familyId);
+  await refreshTokenRepository.markRotated(existing._id, hashOpaqueToken(refreshToken));
+
+  return { user: toAuthUser(user), accessToken, refreshToken };
+}`
+        },
+        {
+          label: "Supertest Rollback Spec",
+          filename: "apps/api/tests/api.integration.test.ts",
+          runtime: "TypeScript · Vitest + Supertest",
+          code: `// Reduce v2 stock below cart quantity to force mid-transaction failure
+await ProductVariantModel.updateOne({ _id: v2.id }, { $set: { stock: 1 } }).exec();
+const ordersCountBefore = await OrderModel.countDocuments().exec();
+
+const conflictCheckoutRes = await request(app)
+  .post('/api/orders')
+  .set('Cookie', toCookieHeader(claireJar))
+  .send({ shippingAddress });
+
+expect(conflictCheckoutRes.status).toBe(409);
+expect(conflictCheckoutRes.body.error.code).toBe('INSUFFICIENT_STOCK');
+expect(conflictCheckoutRes.body.error.details.sku).toBe(v2.sku);
+
+// Verify v1 stock was completely rolled back and no order was created
+const v1AfterRollback = await ProductVariantModel.findById(v1.id).exec();
+expect(v1AfterRollback?.stock).toBe(originalV1Stock);
+expect(await OrderModel.countDocuments().exec()).toBe(ordersCountBefore);
+
+// IDOR check: another customer cannot read Claire's confirmed order
+const idorRes = await request(app)
+  .get(\`/api/orders/\${createdOrder.id}\`)
+  .set('Cookie', toCookieHeader(julienJar));
+expect(idorRes.status).toBe(403);
+expect(idorRes.body.error.code).toBe('FORBIDDEN');`
+        }
+      ],
+      routes: [
+        { method: 'GET', path: '/api/health', desc: 'Service liveness probe', access: 'Public' },
+        { method: 'POST', path: '/api/auth/register', desc: 'Argon2id signup, guest cart merge, issue HttpOnly token cookies', access: 'Public · Rate-Limited' },
+        { method: 'POST', path: '/api/auth/login', desc: 'Timing-safe credential check, lockout guard & session cookies', access: 'Public · Rate-Limited' },
+        { method: 'POST', path: '/api/auth/refresh', desc: 'Rotate opaque refresh token or revoke family on replay', access: 'Cookie: sable_refresh' },
+        { method: 'POST', path: '/api/auth/logout', desc: 'Revoke refresh token hash & clear auth cookies', access: 'Public' },
+        { method: 'GET', path: '/api/auth/me', desc: 'Resolve current authenticated principal', access: 'Auth' },
+        { method: 'GET', path: '/api/products', desc: 'Filter, escaped search, sort, cursor/page pagination & ETag', access: 'Public' },
+        { method: 'GET', path: '/api/products/:slug', desc: 'Garment detail with SKU variant matrix & 304 support', access: 'Public' },
+        { method: 'GET', path: '/api/cart/items', desc: 'Fetch guest or user garment bag with computed totals', access: 'Guest / Auth' },
+        { method: 'POST', path: '/api/cart/items', desc: 'Add SKU variant with stock cap validation', access: 'Guest / Auth' },
+        { method: 'PATCH', path: '/api/cart/items/:variantId', desc: 'Update line quantity (0 removes item)', access: 'Guest / Auth' },
+        { method: 'DELETE', path: '/api/cart/items/:variantId', desc: 'Remove SKU line from bag', access: 'Guest / Auth' },
+        { method: 'GET', path: '/api/wishlist', desc: 'List saved wardrobe items', access: 'Auth' },
+        { method: 'POST', path: '/api/wishlist/:productId', desc: 'Bookmark garment idempotently', access: 'Auth' },
+        { method: 'DELETE', path: '/api/wishlist/:productId', desc: 'Remove garment from saved wardrobe', access: 'Auth' },
+        { method: 'POST', path: '/api/orders', desc: 'Multi-document ACID transaction: lock-sorted stock decrement & receipt', access: 'Auth' },
+        { method: 'GET', path: '/api/orders', desc: 'Paginated customer order history', access: 'Auth' },
+        { method: 'GET', path: '/api/orders/:id', desc: 'Order receipt with owner-or-admin authorization check', access: 'Auth (Owner/Admin)' },
+        { method: 'POST', path: '/api/admin/products', desc: 'Create catalog garment + variants in transaction', access: 'Auth (Admin)' }
+      ]
+    },
+    {
       id: "vidly",
       title: "Vidly — Movie Rental REST API",
       subtitle: "A comprehensive backend learning project implementing authentication, validation, and testing.",
+      stackLabel: "Node.js & Express REST API",
       status: "Active Development · Learning Project",
       statusType: "active",
+      snippetRuntime: "Node.js CommonJS",
       context: "Inspired by an in-depth Node.js and Express backend engineering course, built to apply practical backend concepts.",
       description:
         "Vidly is a backend RESTful service simulating a movie rental business. It features CRUD routes for managing genres, movies, customers, and rental transactions, backed by MongoDB and Mongoose. The project incorporates token-based authentication, request schema validation, role-based access control, centralized error handling, and an automated test suite.",
@@ -203,7 +415,17 @@ describe('/api/genres', () => {
 });`
         }
       ],
-      githubUrl: "https://github.com/iyadlahmer/vidly-api",
+      routes: [
+        { method: 'GET', path: '/api/genres', desc: 'Fetch all available movie genres', access: 'Public' },
+        { method: 'POST', path: '/api/genres', desc: 'Create a new movie genre (Joi validated)', access: 'Auth (Admin)' },
+        { method: 'GET', path: '/api/movies', desc: 'Retrieve paginated movie listings', access: 'Public' },
+        { method: 'POST', path: '/api/customers', desc: 'Register a new customer profile', access: 'Auth' },
+        { method: 'POST', path: '/api/rentals', desc: 'Record a rental and decrement movie stock', access: 'Auth' },
+        { method: 'POST', path: '/api/users', desc: 'Register user with bcrypt hashed password', access: 'Public' },
+        { method: 'POST', path: '/api/auth', desc: 'Authenticate credentials and return JWT token', access: 'Public' }
+      ],
+      githubUrl: "https://github.com/iyadlahmer",
+      githubLabel: "GitHub (@iyadlahmer)",
       liveDemoNote: "Learning API project — primarily run locally or through automated test suites."
     }
   ],

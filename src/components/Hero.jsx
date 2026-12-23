@@ -7,32 +7,34 @@ import FadeIn from './FadeIn';
 export default function Hero() {
   const { personal } = portfolioData;
 
-  const [activeEndpoint, setActiveEndpoint] = useState('genres');
+  const [activeEndpoint, setActiveEndpoint] = useState('orders');
 
   const endpointSamples = {
-    genres: {
-      method: 'GET',
-      route: '/api/genres',
-      status: '200 OK',
-      duration: '14ms',
-      response: `[
-  { "_id": "64f1a2b...", "name": "Action" },
-  { "_id": "64f1a2c...", "name": "Thriller" },
-  { "_id": "64f1a2d...", "name": "Sci-Fi" }
-]`
-    },
-    auth: {
+    orders: {
       method: 'POST',
-      route: '/api/auth',
-      status: '200 OK',
-      duration: '42ms',
+      route: '/api/orders',
+      status: '201 Created',
+      duration: '38ms',
       response: `{
-  "message": "Authentication successful",
-  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-  "user": {
-    "name": "Iyad",
-    "isAdmin": false
+  "order": {
+    "orderNumber": "SL-261223-A4F91C",
+    "status": "confirmed",
+    "transaction": "replica-set ACID (rs0)",
+    "total": 89000,
+    "currency": "USD"
   }
+}`
+    },
+    refresh: {
+      method: 'POST',
+      route: '/api/auth/refresh',
+      status: '200 OK',
+      duration: '19ms',
+      response: `{
+  "user": { "name": "Claire Moreau", "role": "customer" },
+  "cookies": "sable_access + rotated sable_refresh",
+  "flags": "HttpOnly; Secure; SameSite=Lax",
+  "replayProtection": "familyId revocation active"
 }`
     },
     health: {
@@ -41,10 +43,10 @@ export default function Hero() {
       status: '200 OK',
       duration: '4ms',
       response: `{
-  "status": "healthy",
-  "database": "connected (MongoDB)",
-  "uptime": "99.98%",
-  "node_env": "production"
+  "status": "ok",
+  "service": "sable-and-loom-api",
+  "validation": "zod-4 shared contracts",
+  "database": "MongoDB rs0"
 }`
     }
   };
@@ -192,24 +194,24 @@ export default function Hero() {
                 {/* Endpoint Tabs */}
                 <div className="flex items-center border-b border-[#21262d] bg-[#0d1117] px-2 py-1.5 gap-1 text-xs">
                   <button
-                    onClick={() => setActiveEndpoint('genres')}
+                    onClick={() => setActiveEndpoint('orders')}
                     className={`px-2.5 py-1 rounded transition-all duration-200 ${
-                      activeEndpoint === 'genres'
+                      activeEndpoint === 'orders'
                         ? 'bg-[#161b22] text-emerald-400 font-semibold border border-[#30363d]'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    GET /genres
+                    POST /orders
                   </button>
                   <button
-                    onClick={() => setActiveEndpoint('auth')}
+                    onClick={() => setActiveEndpoint('refresh')}
                     className={`px-2.5 py-1 rounded transition-all duration-200 ${
-                      activeEndpoint === 'auth'
+                      activeEndpoint === 'refresh'
                         ? 'bg-[#161b22] text-emerald-400 font-semibold border border-[#30363d]'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    POST /auth
+                    POST /refresh
                   </button>
                   <button
                     onClick={() => setActiveEndpoint('health')}
@@ -255,7 +257,7 @@ export default function Hero() {
                     <Activity className="w-3 h-3 text-emerald-400" />
                     REST API Architecture with Express & MongoDB
                   </span>
-                  <span className="text-slate-500">Node v20+</span>
+                  <span className="text-slate-500">TypeScript · Express · MongoDB</span>
                 </div>
 
               </div>
