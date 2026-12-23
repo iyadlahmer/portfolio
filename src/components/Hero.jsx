@@ -142,7 +142,7 @@ export default function Hero() {
                     rel="noreferrer"
                     aria-label="GitHub Profile"
                     className="p-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] transition-all hover:-translate-y-0.5 duration-200"
-                    title="GitHub: iyadlahmer25-ux"
+                    title="GitHub: iyadlahmer"
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>

@@ -8,7 +8,7 @@ A modern, high-performance developer portfolio and resume website built with **R
 
 ### 1. Start Development Server
 ```bash
-cd D:\my-website
+cd E:\Studies\my-website
 npm run dev
 ```
 Open your browser and navigate to `http://localhost:5173` (or the URL shown in your console).

@@ -9,7 +9,7 @@ export const portfolioData = {
     location: "Algeria",
     university: "3rd-Year Computer Science Bachelor's Student",
     email: "iyadlahmer25@gmail.com",
-    github: "https://github.com/iyadlahmer25-ux",
+    github: "https://github.com/iyadlahmer",
     instagram: "https://instagram.com/iyad.Lahmer",
     linkedin: "https://www.linkedin.com/in/lahmer-iyad-a92890293/",
     ctaPrimary: { label: "Explore My Projects", href: "#projects" },
@@ -203,7 +203,7 @@ describe('/api/genres', () => {
 });`
         }
       ],
-      githubUrl: "https://github.com/iyadlahmer25-ux/vidly-api",
+      githubUrl: "https://github.com/iyadlahmer/vidly-api",
       liveDemoNote: "Learning API project — primarily run locally or through automated test suites."
     }
   ],
