@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function FadeIn({ children, className = '', delay = 0, threshold = 0.1 }) {
+export default function FadeIn({ children, className = '', delay = 0, threshold = 0.01 }) {
   const [isVisible, setIsVisible] = useState(false);
   const domRef = useRef(null);
 
@@ -14,7 +14,7 @@ export default function FadeIn({ children, className = '', delay = 0, threshold 
           }
         });
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' }
+      { threshold: Math.min(threshold, 0.01), rootMargin: '0px 0px -20px 0px' }
     );
 
     const current = domRef.current;
