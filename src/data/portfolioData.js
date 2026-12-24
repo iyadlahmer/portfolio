@@ -319,6 +319,117 @@ expect(idorRes.body.error.code).toBe('FORBIDDEN');`
       ]
     },
     {
+      id: "orbit-infinity",
+      title: "ORBIT — INFINITY — Retrofuturistic Space Tourism Experience",
+      subtitle: "High-craft Swiss aerospace editorial landing page and booking flow built with Next.js 16 App Router, React 19, and Tailwind CSS v4.",
+      stackLabel: "Next.js 16 · React 19 · Strict TypeScript · Tailwind CSS v4",
+      status: "Deployed Showcase · Frontend & Web Platform Architecture",
+      statusType: "active",
+      liveUrl: "https://orbit-infinity.vercel.app",
+      liveLabel: "Live Demo",
+      githubUrl: "https://github.com/iyadlahmer/orbit-infinity",
+      githubLabel: "Source Repository",
+      snippetRuntime: "TypeScript · React 19",
+      context: "Designed and engineered as a server-first, web-platform-native showcase exploring 1960s–70s Swiss aerospace poster typography, procedural HTML5 Canvas artwork, and accessible native HTML interactive primitives.",
+      howItWorks:
+        "Static layout and editorial sections render strictly as React Server Components, with 'use client' isolated to interactive leaf widgets (theme toggle, live launch countdown, scroll progress rail, procedural halftone/CRT canvases, exploded-view spacecraft scrubber, and booking modal). A lightweight typed custom event bus connects CTA buttons and tear-away boarding passes to the native <dialog> reservation flow without wrapping the entire page in a client context provider.",
+      description:
+        "ORBIT — INFINITY pairs archival bone-paper editorial styling (#F6F5F0 & electric cobalt #0B24FB) with an Orbital Obsidian dark theme (#090B10 & #3B5BFF). Every interactive primitive leans on native browser capabilities—HTML <dialog> with backdrop blur and focus restoration, HTML constraint validation with CSS :has(:invalid) states, and CSS @container queries for responsive destination cards—while respecting WCAG 2.2 AA contrast and prefers-reduced-motion.",
+      technologies: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript (Strict)",
+        "Tailwind CSS v4",
+        "HTML5 Canvas",
+        "Native <dialog>",
+        "CSS @container",
+        "CSS :has()",
+        "WCAG 2.2 AA"
+      ],
+      keyFeatures: [
+        {
+          name: "Server-First Architecture",
+          details: "Zero top-level client providers; React Server Components serve all static sections while interactive leaf components stay isolated with zero 'any' types."
+        },
+        {
+          name: "Dual Editorial Themes",
+          details: "Archival Editorial (light) and Orbital Obsidian (dark) driven by semantic :root tokens, prefers-color-scheme, localStorage persistence, and a FOUC-free init script."
+        },
+        {
+          name: "Procedural Canvas Art",
+          details: "Custom HTML5 Canvas halftone EVA astronaut with GPU pointer parallax, Earthrise poster with drifting stars, and a CRT orbital telemetry radar inside a <dialog>."
+        },
+        {
+          name: "Exploded-View Schematic",
+          details: "Interactive 4-layer Orbital-07 SVG diagram with an accessible 0%–100% range scrubber, Assembled/Exploded toggles, and a live technical specification panel."
+        },
+        {
+          name: "Tear-Away Boarding Passes",
+          details: "Perforated ticket cards with semicircular notches, monospace barcodes, and a detach micro-animation opening the reservation modal pre-filled to that tier."
+        },
+        {
+          name: "Native <dialog> Booking Flow",
+          details: "Backdrop blur, Escape/backdrop dismissal, focus restoration, native constraint validation with CSS :has(:invalid), aria-live feedback, and printable/copyable manifest IDs."
+        }
+      ],
+      codeSnippets: [
+        {
+          label: "Theme Sync (useSyncExternalStore)",
+          filename: "src/components/ThemeToggle.tsx",
+          runtime: "TypeScript · React 19",
+          code: `function getThemeSnapshot(): Theme {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === "dark" || explicit === "light") {
+    return explicit;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function subscribeTheme(callback: () => void): () => void {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  mq.addEventListener("change", callback);
+
+  return () => {
+    observer.disconnect();
+    mq.removeEventListener("change", callback);
+  };
+}`
+        },
+        {
+          label: "Drift-Free Countdown",
+          filename: "src/components/LaunchCountdown.tsx",
+          runtime: "TypeScript · visibilitychange Sync",
+          code: `const sync = () => {
+  setParts(computeRemaining(targetMs));
+};
+
+sync();
+const intervalId = window.setInterval(sync, 1000);
+
+const handleVisibility = () => {
+  if (document.visibilityState === "visible") {
+    sync();
+  }
+};
+
+document.addEventListener("visibilitychange", handleVisibility);
+
+return () => {
+  window.clearInterval(intervalId);
+  document.removeEventListener("visibilitychange", handleVisibility);
+};`
+        }
+      ]
+    },
+    {
       id: "vidly",
       title: "Vidly — Movie Rental REST API",
       subtitle: "A comprehensive backend learning project implementing authentication, validation, and testing.",

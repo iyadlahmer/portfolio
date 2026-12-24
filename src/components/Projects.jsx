@@ -71,7 +71,7 @@ function ProjectCard({ project }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition-all hover:-translate-y-0.5 duration-200 shadow-xs"
               >
-                <span>Live Storefront</span>
+                <span>{project.liveLabel || 'Live Storefront'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
@@ -259,16 +259,18 @@ function ProjectCard({ project }) {
         >
           Code Snippets &amp; Tests
         </button>
-        <button
-          onClick={() => setActiveTab('routes')}
-          className={`py-3 font-semibold border-b-2 transition-all duration-200 whitespace-nowrap ${
-            activeTab === 'routes'
-              ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400'
-              : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
-          }`}
-        >
-          REST Endpoints Table
-        </button>
+        {project.routes && project.routes.length > 0 && (
+          <button
+            onClick={() => setActiveTab('routes')}
+            className={`py-3 font-semibold border-b-2 transition-all duration-200 whitespace-nowrap ${
+              activeTab === 'routes'
+                ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400'
+                : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
+          >
+            REST Endpoints Table
+          </button>
+        )}
       </div>
 
       {/* Tab 1: Overview / Deep Dive */}
@@ -450,7 +452,7 @@ function ProjectCard({ project }) {
       )}
 
       {/* Tab 3: REST Endpoints Table */}
-      {activeTab === 'routes' && (
+      {activeTab === 'routes' && project.routes && project.routes.length > 0 && (
         <div className="p-6 sm:p-8 overflow-x-auto animate-fade-in">
           <table className="w-full text-left text-xs font-mono border-collapse">
             <thead>
