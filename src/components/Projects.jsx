@@ -166,12 +166,11 @@ function ProjectCard({ project }) {
                   <span className="w-6" />
                 )}
               </div>
-              <div className="flex-1 bg-[#121110]">
+              <div className="relative aspect-[5/3] lg:aspect-auto lg:flex-1 bg-[#121110] overflow-hidden">
                 <img
                   src={project.preview.screenshot}
                   alt={`${project.title} live storefront preview`}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top"
+                  className="block w-full h-full object-cover object-top"
                 />
               </div>
             </div>
@@ -197,8 +196,9 @@ function ProjectCard({ project }) {
                       <img
                         src={item.image}
                         alt={item.name}
-                        loading="lazy"
-                        className="w-12 h-16 rounded object-cover shrink-0 border border-slate-200 dark:border-[#30363d]"
+                        width={48}
+                        height={64}
+                        className="block w-12 h-16 rounded object-cover shrink-0 border border-slate-200 dark:border-[#30363d]"
                       />
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex items-baseline justify-between gap-2">
