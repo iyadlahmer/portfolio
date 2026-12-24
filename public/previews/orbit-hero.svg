@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="ORBIT — INFINITY landing page preview">
+  <defs>
+    <pattern id="halftone-dark" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="3.4" fill="#111216" />
+    </pattern>
+    <pattern id="halftone-mid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.1" fill="#111216" opacity="0.82" />
+    </pattern>
+    <pattern id="halftone-light" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1.2" fill="#111216" opacity="0.45" />
+    </pattern>
+    <linearGradient id="visor-shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111216" />
+      <stop offset="48%" stop-color="#111216" />
+      <stop offset="56%" stop-color="#F6F5F0" />
+      <stop offset="66%" stop-color="#111216" />
+      <stop offset="100%" stop-color="#22252D" />
+    </linearGradient>
+    <clipPath id="suit-clip">
+      <path d="M742 355 Q860 322 978 355 L1068 720 L652 720 Z" />
+    </clipPath>
+    <clipPath id="helmet-clip">
+      <circle cx="860" cy="236" r="126" />
+    </clipPath>
+  </defs>
+
+  <!-- Bone paper canvas -->
+  <rect width="1200" height="720" fill="#F6F5F0" />
+
+  <!-- Subtle hairline vertical grid -->
+  <g stroke="rgba(17,18,22,0.06)" stroke-width="1">
+    <line x1="60" y1="68" x2="60" y2="720" />
+    <line x1="1140" y1="68" x2="1140" y2="720" />
+  </g>
+
+  <!-- Sticky Editorial Header -->
+  <rect width="1200" height="68" fill="#F6F5F0" />
+  <line x1="0" y1="68" x2="1200" y2="68" stroke="rgba(17,18,22,0.14)" stroke-width="1.5" />
+
+  <!-- ORBIT logo mark -->
+  <g transform="translate(60 20)">
+    <circle cx="14" cy="14" r="10.5" fill="none" stroke="#111216" stroke-width="1.8" />
+    <ellipse cx="14" cy="14" rx="12.5" ry="4.5" transform="rotate(-24 14 14)" fill="none" stroke="#0B24FB" stroke-width="1.8" />
+    <circle cx="22.5" cy="9" r="2.3" fill="#0B24FB" />
+    <text x="36" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" letter-spacing="3.5" fill="#111216">ORBIT</text>
+  </g>
+
+  <!-- Nav links -->
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" letter-spacing="1.8" fill="#5A5D66">
+    <text x="410" y="39">ABOUT</text>
+    <text x="510" y="39">DESTINATIONS</text>
+    <text x="665" y="39">EXPEDITIONS</text>
+    <text x="805" y="39">SPACECRAFT</text>
+  </g>
+
+  <!-- Theme button + Book CTA -->
+  <rect x="944" y="16" width="36" height="36" fill="none" stroke="rgba(17,18,22,0.18)" stroke-width="1.2" />
+  <path d="M967 27a7 7 0 1 0 3 12 6 6 0 0 1-3-12z" fill="none" stroke="#111216" stroke-width="1.5" />
+  <rect x="992" y="16" width="148" height="36" fill="#0B24FB" />
+  <text x="1066" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#FFFFFF">BOOK A FLIGHT ↗</text>
+
+  <!-- Top editorial telemetry bar -->
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" letter-spacing="2" fill="#5A5D66">
+    <text x="60" y="102">ORBITAL ARCHIVE · VOL. VII</text>
+    <text x="600" y="102" text-anchor="middle">COMMERCIAL SPACEFLIGHT PROGRAM</text>
+    <text x="1140" y="102" text-anchor="end">28.5721° N, 80.6480° W</text>
+  </g>
+  <line x1="60" y1="116" x2="1140" y2="116" stroke="rgba(17,18,22,0.14)" stroke-width="1.2" />
+
+  <!-- Oversized Electric Cobalt INFINITY Poster Headline -->
+  <text x="52" y="308" font-family="system-ui, -apple-system, 'Space Grotesk', sans-serif" font-size="224" font-weight="800" letter-spacing="-10" fill="#0B24FB">INFINITY</text>
+
+  <!-- Overlapping Monochrome Halftone EVA Astronaut -->
+  <g>
+    <!-- Backpack -->
+    <rect x="728" y="328" width="264" height="220" fill="url(#halftone-dark)" opacity="0.88" />
+    <!-- Torso -->
+    <path d="M742 355 Q860 322 978 355 L1068 720 L652 720 Z" fill="#F6F5F0" />
+    <path d="M742 355 Q860 322 978 355 L1068 720 L652 720 Z" fill="url(#halftone-mid)" />
+    <g clip-path="url(#suit-clip)">
+      <path d="M895 320 L1080 320 L1080 720 L850 720 Z" fill="url(#halftone-dark)" opacity="0.65" />
+      <!-- Chest control module -->
+      <rect x="802" y="452" width="116" height="98" fill="#F6F5F0" stroke="#111216" stroke-width="3" />
+      <rect x="818" y="468" width="42" height="28" fill="#111216" />
+      <rect x="870" y="468" width="32" height="12" fill="#111216" />
+      <rect x="870" y="486" width="32" height="12" fill="#111216" />
+      <circle cx="832" cy="524" r="9" fill="#5A5D66" />
+      <circle cx="860" cy="524" r="9" fill="#5A5D66" />
+      <circle cx="888" cy="524" r="9" fill="#5A5D66" />
+      <!-- Diagonal straps -->
+      <line x1="792" y1="356" x2="812" y2="660" stroke="#111216" stroke-width="14" />
+      <line x1="928" y1="356" x2="908" y2="660" stroke="#111216" stroke-width="14" />
+    </g>
+
+    <!-- Neck ring -->
+    <ellipse cx="860" cy="364" rx="102" ry="26" fill="#111216" />
+    <ellipse cx="860" cy="356" rx="88" ry="16" fill="#F6F5F0" opacity="0.9" />
+    <ellipse cx="860" cy="356" rx="88" ry="16" fill="url(#halftone-light)" />
+
+    <!-- Helmet shell -->
+    <circle cx="860" cy="236" r="126" fill="#F6F5F0" stroke="#111216" stroke-width="2" />
+    <g clip-path="url(#helmet-clip)">
+      <circle cx="860" cy="236" r="126" fill="url(#halftone-light)" />
+      <circle cx="918" cy="272" r="138" fill="url(#halftone-dark)" opacity="0.58" />
+    </g>
+
+    <!-- Visor -->
+    <ellipse cx="860" cy="242" rx="88" ry="70" fill="url(#visor-shine)" />
+    <path d="M800 222 A68 54 0 0 1 888 186" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+    <circle cx="826" cy="224" r="11" fill="#F6F5F0" opacity="0.88" />
+
+    <!-- Swiss registration marks -->
+    <g stroke="#0B24FB" stroke-width="2">
+      <line x1="974" y1="162" x2="1006" y2="162" />
+      <line x1="990" y1="146" x2="990" y2="178" />
+      <line x1="690" y1="490" x2="722" y2="490" />
+      <line x1="706" y1="474" x2="706" y2="506" />
+    </g>
+
+    <!-- Caption badge -->
+    <rect x="920" y="656" width="186" height="28" fill="#F6F5F0" stroke="rgba(17,18,22,0.18)" stroke-width="1.2" />
+    <text x="1013" y="674" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" letter-spacing="1.4" fill="#5A5D66">FIG. 01 — EVA MK-IV</text>
+  </g>
+
+  <!-- Left Editorial Column -->
+  <text x="60" y="388" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" letter-spacing="2.2" fill="#0B24FB">THE WORLD ISN'T THE LIMIT</text>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="17" fill="#5A5D66">
+    <text x="60" y="422">Precision-engineered commercial expeditions beyond</text>
+    <text x="60" y="446">the Karman line aboard the reusable Orbital-07.</text>
+  </g>
+  <text x="60" y="484" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#111216">EXPLORE DESTINATIONS →</text>
+  <line x1="60" y1="492" x2="258" y2="492" stroke="#111216" stroke-width="1.5" />
+
+  <!-- Electric Cobalt Launch Countdown Card -->
+  <g transform="translate(60 520)">
+    <rect width="410" height="162" fill="#0B24FB" />
+    <text x="26" y="32" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" letter-spacing="2" fill="rgba(255,255,255,0.8)">NEXT LAUNCH</text>
+    <text x="26" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.8" fill="#FFFFFF">ORBITAL 07</text>
+
+    <!-- Moon mark -->
+    <circle cx="364" cy="44" r="16" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+    <path d="M368 31a13 13 0 1 0 8.5 22.8A11.5 11.5 0 0 1 368 31z" fill="#FFFFFF" />
+
+    <line x1="26" y1="80" x2="384" y2="80" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+
+    <!-- Countdown digits -->
+    <g font-family="ui-monospace, SFMono-Regular, monospace" fill="#FFFFFF">
+      <text x="26" y="116" font-size="28" font-weight="700">42</text>
+      <text x="86" y="114" font-size="22" fill="rgba(255,255,255,0.6)">:</text>
+      <text x="114" y="116" font-size="28" font-weight="700">14</text>
+      <text x="174" y="114" font-size="22" fill="rgba(255,255,255,0.6)">:</text>
+      <text x="202" y="116" font-size="28" font-weight="700">38</text>
+      <text x="262" y="114" font-size="22" fill="rgba(255,255,255,0.6)">:</text>
+      <text x="290" y="116" font-size="28" font-weight="700">27</text>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" letter-spacing="1.8" fill="rgba(255,255,255,0.75)">
+      <text x="26" y="136">DD</text>
+      <text x="114" y="136">HH</text>
+      <text x="202" y="136">MM</text>
+      <text x="290" y="136">SS</text>
+    </g>
+    <text x="26" y="152" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="1.4" fill="rgba(255,255,255,0.75)">PAD 39-C</text>
+    <text x="384" y="152" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="1.4" fill="rgba(255,255,255,0.85)">● T-MINUS NOMINAL</text>
+  </g>
+
+  <!-- Right Vertical Scroll Progress Rail -->
+  <g transform="translate(1172 300)">
+    <text x="0" y="0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9" letter-spacing="2" fill="#5A5D66" transform="rotate(90)">SCROLL</text>
+    <rect x="-2" y="64" width="3" height="96" fill="rgba(17,18,22,0.14)" />
+    <rect x="-2" y="64" width="3" height="32" fill="#0B24FB" />
+  </g>
+</svg>

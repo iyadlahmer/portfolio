@@ -330,6 +330,36 @@ expect(idorRes.body.error.code).toBe('FORBIDDEN');`
       githubUrl: "https://github.com/iyadlahmer/orbit-infinity",
       githubLabel: "Source Repository",
       snippetRuntime: "TypeScript · React 19",
+      preview: {
+        screenshot: "/previews/orbit-hero.svg",
+        domain: "orbit-infinity.vercel.app",
+        panelTitle: "Featured Expeditions",
+        panelMeta: "3 orbital corridors",
+        ctaLabel: "Explore ORBIT — INFINITY on Vercel",
+        sampleItems: [
+          {
+            name: "Low Earth Orbit Station",
+            category: "CAT. NO. 01-LEO",
+            price: "$450,000",
+            meta: "420 km · 3 Days · 16 Sunrises/Day",
+            image: "/previews/orbit-leo.svg"
+          },
+          {
+            name: "Lunar Orbital Gateway",
+            category: "CAT. NO. 02-LUN",
+            price: "$1,250,000",
+            meta: "384,400 km · 7 Days · Far-Side Pass",
+            image: "/previews/orbit-lunar.svg"
+          },
+          {
+            name: "Tranquility Base",
+            category: "CAT. NO. 03-TRQ",
+            price: "12 Days",
+            meta: "Surface Landing · 0.16g EVA · Pad 39-A",
+            image: "/previews/orbit-tranquility.svg"
+          }
+        ]
+      },
       context: "Designed and engineered as a server-first, web-platform-native showcase exploring 1960s–70s Swiss aerospace poster typography, procedural HTML5 Canvas artwork, and accessible native HTML interactive primitives.",
       howItWorks:
         "Static layout and editorial sections render strictly as React Server Components, with 'use client' isolated to interactive leaf widgets (theme toggle, live launch countdown, scroll progress rail, procedural halftone/CRT canvases, exploded-view spacecraft scrubber, and booking modal). A lightweight typed custom event bus connects CTA buttons and tear-away boarding passes to the native <dialog> reservation flow without wrapping the entire page in a client context provider.",
@@ -425,6 +455,37 @@ document.addEventListener("visibilitychange", handleVisibility);
 return () => {
   window.clearInterval(intervalId);
   document.removeEventListener("visibilitychange", handleVisibility);
+};`
+        },
+        {
+          label: "Native <dialog> Booking",
+          filename: "src/components/ReservationModal.tsx",
+          runtime: "TypeScript · Native HTML <dialog>",
+          code: `const handleOpenRequest = (event: Event) => {
+  const custom = event as CustomEvent<BookingRequestDetail>;
+  if (custom.detail?.tierId) {
+    const exists = EXPEDITION_TIERS.some((t) => t.id === custom.detail.tierId);
+    if (exists) setTierId(custom.detail.tierId);
+  }
+
+  previousFocusRef.current = document.activeElement as HTMLElement | null;
+  setStatus("idle");
+  setAttempted(false);
+  if (!dialog.open) dialog.showModal();
+};
+
+const handleClose = () => {
+  previousFocusRef.current?.focus(); // Restore keyboard focus
+};
+
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setAttempted(true);
+  if (!formRef.current?.checkValidity()) {
+    setStatus("error");
+    return;
+  }
+  setStatus("loading");
 };`
         }
       ]

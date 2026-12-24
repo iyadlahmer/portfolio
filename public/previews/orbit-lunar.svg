@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 210" width="160" height="210" role="img" aria-label="Lunar Orbital Gateway thumbnail">
+  <rect width="160" height="210" fill="#0A0C12" />
+  <path d="M0 105h160M80 0v210" stroke="rgba(244,243,238,0.1)" stroke-width="1" />
+  <ellipse cx="80" cy="106" rx="64" ry="34" fill="none" stroke="#3B5BFF" stroke-width="1.5" stroke-dasharray="4 4" />
+  <ellipse cx="80" cy="106" rx="52" ry="52" fill="none" stroke="rgba(244,243,238,0.18)" stroke-width="1" />
+  <circle cx="80" cy="106" r="36" fill="#E8E6DF" />
+  <path d="M80 70a36 36 0 0 1 0 72 22 36 0 0 1 0-72z" fill="#181A22" />
+  <circle cx="65" cy="96" r="6" fill="none" stroke="rgba(17,18,22,0.35)" stroke-width="1.2" />
+  <circle cx="72" cy="122" r="8" fill="none" stroke="rgba(17,18,22,0.28)" stroke-width="1" />
+  <circle cx="132" cy="78" r="4" fill="#3B5BFF" />
+  <circle cx="132" cy="78" r="8" fill="none" stroke="#F4F3EE" stroke-width="1" />
+  <text x="12" y="22" fill="rgba(244,243,238,0.7)" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1">02-LUN</text>
+  <text x="12" y="196" fill="rgba(244,243,238,0.85)" font-family="ui-monospace, monospace" font-size="9">384,400 KM</text>
+</svg>

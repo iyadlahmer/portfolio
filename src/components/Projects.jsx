@@ -181,10 +181,10 @@ function ProjectCard({ project }) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-[#21262d]">
                   <h5 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    Sample Storefront Pieces
+                    {project.preview.panelTitle || 'Sample Storefront Pieces'}
                   </h5>
                   <span className="text-[11px] font-mono text-slate-400">
-                    3 of 10 silhouettes
+                    {project.preview.panelMeta || '3 of 10 silhouettes'}
                   </span>
                 </div>
 
@@ -228,7 +228,7 @@ function ProjectCard({ project }) {
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-lg text-xs font-mono font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-[#0d1117] hover:bg-slate-200 dark:hover:bg-[#21262d] border border-slate-200 dark:border-[#30363d] transition-colors"
                 >
-                  <span>Explore Interactive Catalog on Vercel</span>
+                  <span>{project.preview.ctaLabel || 'Explore Interactive Catalog on Vercel'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
