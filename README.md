@@ -1,56 +1,60 @@
 # Iyad Lahmer — Developer Portfolio
 
-Personal developer portfolio showcasing my full-stack web applications, backend systems, and programmatic coding content. Built with React 19, Vite 8, and Tailwind CSS 4, and configured for Vercel deployment.
+Personal developer portfolio showcasing flagship full-stack web applications, transactional backend systems, design engineering, and programmatic CS explainers. Built with **React 19**, **TypeScript (strict)**, **Vite 8**, and **Tailwind CSS v4**, and deployed on **Vercel**.
 
 **Live Site:** [https://iyad-lahmer.vercel.app/](https://iyad-lahmer.vercel.app/)
 
 ---
 
-## Featured Projects
+## Flagship Projects
 
-### 1. Sable & Loom — Editorial Clothing E-Commerce Monorepo
-A full-stack editorial clothing storefront engineered as a TypeScript monorepo with end-to-end type safety and production security.
+### 01. ORBIT — INFINITY (Retrofuturistic Space Tourism Experience)
+High-craft Swiss aerospace editorial landing experience built server-first on Next.js App Router.
 
-* **Highlights:** Tokenized light/dark design system, editorial bento-grid layout, interactive category filtering, quick-view product modals, slide-over shopping bag with transactional checkout, wishlist persistence, and automated E2E testing.
-* **Tech Stack:** Next.js 16, React 19, TypeScript, Express, MongoDB / Mongoose (`rs0` replica set), Zod, Argon2, JWT, Vitest, Playwright.
-* **Links:** [GitHub Repo](https://github.com/iyadlahmer/sable-and-loom) · [Live Demo](https://sable-and-loom-eight.vercel.app)
+* **Role:** High-Craft Frontend, Design Systems & Interactive Web Platform
+* **Highlights:** Server-first RSC architecture, isolated client islands (countdown, theme toggle, procedural HTML5 Canvas artwork), zero runtime CSS-in-JS, native `<dialog>` booking flow, and WCAG 2.2 AA accessibility.
+* **Stack:** Next.js (App Router), React 19, strict TypeScript, Tailwind CSS v4, semantic CSS custom properties, RSC, HTML5 Canvas, native `<dialog>` & constraint validation.
+* **Links:** [Live Demo](https://orbit-infinity.vercel.app) · [GitHub Repo](https://github.com/iyadlahmer/orbit-infinity)
 
-### 2. Vidly — Movie Rental Backend API
-A structured Node.js REST API for managing movies, genres, customers, authentication, and atomic rental workflows.
+### 02. Sable & Loom (Full-Stack E-Commerce Monorepo)
+Production npm-workspaces monorepo pairing a Next.js 16 storefront with a hardened Express & MongoDB replica-set API.
 
-* **Highlights:** RESTful endpoints (`/api/movies`, `/api/customers`, `/api/genres`, `/api/rentals`, `/api/register`, `/api/auth`), MongoDB replica-set transactions, schema validation, Winston logging, and Jest + Supertest test coverage.
-* **Tech Stack:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Joi, Winston, Jest, Supertest.
-* **Links:** [GitHub Repo](#)
+* **Role:** End-to-End Full-Stack Architecture
+* **Highlights:** Shared `@sable/shared` Zod schemas across API and UI, Argon2id + dual-token HttpOnly JWT auth with refresh replay revocation, deadlock-safe ACID MongoDB checkout transactions, Vitest integration suites, and Playwright E2E tests.
+* **Stack:** npm workspaces, Next.js 16, React 19, TypeScript, Express, Mongoose, MongoDB, Zod, Argon2, JWT, Vitest, Playwright E2E.
+* **Links:** [Live Demo](https://sable-and-loom-eight.vercel.app) · [GitHub Repo](https://github.com/iyadlahmer/sable-and-loom)
 
-### 3. Moul lcode (مول الكود) — Programmatic Coding Animations
-Short-form educational programming videos built programmatically in code to explain core computer science concepts visually.
+### 03. Vidly (Production Backend & REST API)
+Structured Node.js & Express REST API for movie rentals focused on transactional integrity and observability.
 
-* **Highlights:** Custom dark-mode animated explainers covering algorithms, variables, conditionals, loops, functions, and debugging.
-* **Tech Stack:** Remotion, React, TypeScript.
+* **Role:** Backend Systems & Transactional Integrity
+* **Highlights:** Atomic MongoDB replica-set rental transactions, JWT authentication, bcrypt hashing, Joi validation, Winston structured logging, and Jest + Supertest integration tests.
+* **Stack:** Node.js, Express, MongoDB replica-set transactions, JWT, bcrypt, Joi, Winston, Jest, Supertest.
+* **Links:** [GitHub (@iyadlahmer)](https://github.com/iyadlahmer)
 
 ---
 
-## Portfolio Tech Stack
+## Featured Creative Engineering
 
-* **Framework:** React 19
+### Moul-Lcode (مول الكود)
+Short-form animated computer science explainers built programmatically with Remotion, React, and audio pipelines—covering algorithms, loops, functions, and real-world software failures (such as Ariane 5).
+
+---
+
+## Portfolio Architecture
+
+* **Framework:** React 19 + Strict TypeScript
 * **Build Tool:** Vite 8
-* **Styling:** Tailwind CSS 4
-* **Icons:** Lucide React
+* **Styling:** Tailwind CSS v4 + tokenized CSS custom properties (`src/styles/tokens.css`)
+* **Textures & Layout:** Inline SVG noise grain, fluted-glass surfaces, CSS `@container` queries, `:has()` state styling, dual dark/light themes
 * **Hosting:** Vercel
-
----
 
 ## Getting Started
 
 ```bash
-# Clone the repository
 git clone https://github.com/iyadlahmer/portfolio.git
 cd portfolio
-
-# Install dependencies
 npm install
-
-# Run the local development server
 npm run dev
 ```
 
@@ -59,7 +63,9 @@ npm run dev
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Starts the Vite development server |
-| `npm run build` | Builds the optimized production bundle into `dist/` |
+| `npm run typecheck` | Runs strict TypeScript checking (`tsc --noEmit`) |
+| `npm run lint` | Runs `oxlint` across the codebase |
+| `npm run build` | Builds the production bundle into `dist/` |
 | `npm run preview` | Previews the production build locally |
 
 ---
@@ -67,5 +73,6 @@ npm run dev
 ## Connect
 
 * **GitHub:** [iyadlahmer](https://github.com/iyadlahmer)
-* **LinkedIn:** [iyadlahmer](https://www.linkedin.com/in/iyad-dbs-353a22408/)
-* **Email:** [iyadlahmer2006@gmail.com](mailto:iyadlahmer2006@gmail.com)
+* **LinkedIn:** [lahmer-iyad](https://www.linkedin.com/in/lahmer-iyad-a92890293/)
+* **Instagram:** [@iyad.Lahmer](https://instagram.com/iyad.Lahmer)
+* **Email:** [iyadlahmer25@gmail.com](mailto:iyadlahmer25@gmail.com)

@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Design System Tokens — Iyad Lahmer Portfolio
+   Semantic :root custom properties supporting dark (default) & light modes.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Surface Hierarchy (Dark Engineering Default) --- */
+  --surface-canvas: #090d16;
+  --surface-base: #0c121e;
+  --surface-elevated: #11192a;
+  --surface-raised: #162036;
+  --surface-glass: rgba(15, 22, 36, 0.72);
+  --surface-glass-strong: rgba(12, 18, 30, 0.88);
+  --surface-overlay: rgba(5, 8, 15, 0.78);
+  --surface-code: #060a12;
+  --surface-pocket: #0f1727;
+  --surface-pocket-inner: #141f35;
+
+  /* --- Ink / Foreground Hierarchy (WCAG 2.2 AA >= 4.5:1) --- */
+  --ink-primary: #eef2f7;
+  --ink-secondary: #b6c2d4;
+  --ink-muted: #8b9bb4;
+  --ink-inverse: #090d16;
+
+  /* --- Borders & Hairlines --- */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-default: rgba(148, 163, 184, 0.24);
+  --border-strong: rgba(203, 213, 225, 0.36);
+  --border-accent: rgba(34, 211, 238, 0.45);
+  --border-rib: rgba(255, 255, 255, 0.045);
+
+  /* --- Restrained Electric-Cyan Accent --- */
+  --accent-primary: #22d3ee;
+  --accent-strong: #67e8f9;
+  --accent-muted: #0891b2;
+  --accent-soft: rgba(34, 211, 238, 0.11);
+  --accent-ring: rgba(34, 211, 238, 0.55);
+  --accent-ink: #04131c;
+
+  /* --- Semantic Feedback Tokens --- */
+  --status-success: #34d399;
+  --status-success-bg: rgba(52, 211, 153, 0.12);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(251, 191, 36, 0.12);
+  --status-error: #f87171;
+  --status-error-bg: rgba(248, 113, 113, 0.12);
+
+  /* --- Typography Families --- */
+  --font-sans: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* --- Fluid Type Scale (clamp from 320px upward) --- */
+  --text-display: clamp(2.6rem, 1.45rem + 5.75vw, 5.75rem);
+  --text-h1: clamp(2.1rem, 1.4rem + 3.5vw, 3.75rem);
+  --text-h2: clamp(1.65rem, 1.25rem + 1.9vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.05rem + 0.7vw, 1.6rem);
+  --text-lead: clamp(1.02rem, 0.96rem + 0.3vw, 1.2rem);
+  --text-body: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  --text-sm: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --text-xs: clamp(0.72rem, 0.7rem + 0.08vw, 0.78rem);
+
+  /* --- Tracking & Leading --- */
+  --tracking-display: -0.04em;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.08em;
+  --leading-display: 0.96;
+  --leading-tight: 1.15;
+  --leading-body: 1.62;
+
+  /* --- Spacing Scale (fluid section rhythm + systematic steps) --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section: clamp(4.25rem, 3rem + 5vw, 7.5rem);
+  --container-max: 78rem;
+  --container-gutter: clamp(1rem, 0.65rem + 2vw, 2.5rem);
+  --header-height: 4.5rem;
+
+  /* --- Radii --- */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* --- Elevation Shadows --- */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 14, 0.4);
+  --shadow-md: 0 12px 32px -12px rgba(2, 6, 14, 0.65), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-lg: 0 28px 64px -20px rgba(2, 6, 14, 0.8), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --shadow-layer: 0 18px 36px -14px rgba(0, 0, 0, 0.7);
+
+  /* --- Motion Curves & Durations --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 520ms;
+  --duration-hero: 760ms;
+
+  /* --- Tactile Texture Tokens --- */
+  --noise-opacity: 0.032;
+  --grid-line: rgba(148, 163, 184, 0.055);
+}
+
+/* System light preference (when user hasn't forced dark) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --surface-canvas: #f4f7fb;
+    --surface-base: #eef3f9;
+    --surface-elevated: #ffffff;
+    --surface-raised: #e8eef6;
+    --surface-glass: rgba(255, 255, 255, 0.78);
+    --surface-glass-strong: rgba(248, 251, 255, 0.92);
+    --surface-overlay: rgba(11, 18, 32, 0.56);
+    --surface-code: #0b1220;
+    --surface-pocket: #e6edf6;
+    --surface-pocket-inner: #ffffff;
+
+    --ink-primary: #0b1220;
+    --ink-secondary: #2e3d55;
+    --ink-muted: #51627c;
+    --ink-inverse: #f8fafc;
+
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --border-default: rgba(15, 23, 42, 0.18);
+    --border-strong: rgba(15, 23, 42, 0.32);
+    --border-accent: rgba(3, 105, 161, 0.42);
+    --border-rib: rgba(15, 23, 42, 0.04);
+
+    --accent-primary: #0369a1;
+    --accent-strong: #0284c7;
+    --accent-muted: #075985;
+    --accent-soft: rgba(3, 105, 161, 0.09);
+    --accent-ring: rgba(3, 105, 161, 0.5);
+    --accent-ink: #f8fafc;
+
+    --status-success: #047857;
+    --status-success-bg: rgba(4, 120, 87, 0.1);
+    --status-warning: #b45309;
+    --status-warning-bg: rgba(180, 83, 9, 0.1);
+    --status-error: #b91c1c;
+    --status-error-bg: rgba(185, 28, 28, 0.1);
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 12px 30px -14px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    --shadow-lg: 0 26px 56px -22px rgba(15, 23, 42, 0.2), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    --shadow-layer: 0 16px 32px -14px rgba(15, 23, 42, 0.22);
+
+    --noise-opacity: 0.022;
+    --grid-line: rgba(15, 23, 42, 0.045);
+  }
+}
+
+/* Explicit light mode override */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --surface-canvas: #f4f7fb;
+  --surface-base: #eef3f9;
+  --surface-elevated: #ffffff;
+  --surface-raised: #e8eef6;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(248, 251, 255, 0.92);
+  --surface-overlay: rgba(11, 18, 32, 0.56);
+  --surface-code: #0b1220;
+  --surface-pocket: #e6edf6;
+  --surface-pocket-inner: #ffffff;
+
+  --ink-primary: #0b1220;
+  --ink-secondary: #2e3d55;
+  --ink-muted: #51627c;
+  --ink-inverse: #f8fafc;
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-default: rgba(15, 23, 42, 0.18);
+  --border-strong: rgba(15, 23, 42, 0.32);
+  --border-accent: rgba(3, 105, 161, 0.42);
+  --border-rib: rgba(15, 23, 42, 0.04);
+
+  --accent-primary: #0369a1;
+  --accent-strong: #0284c7;
+  --accent-muted: #075985;
+  --accent-soft: rgba(3, 105, 161, 0.09);
+  --accent-ring: rgba(3, 105, 161, 0.5);
+  --accent-ink: #f8fafc;
+
+  --status-success: #047857;
+  --status-success-bg: rgba(4, 120, 87, 0.1);
+  --status-warning: #b45309;
+  --status-warning-bg: rgba(180, 83, 9, 0.1);
+  --status-error: #b91c1c;
+  --status-error-bg: rgba(185, 28, 28, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px -14px rgba(15, 23, 42, 0.14), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  --shadow-lg: 0 26px 56px -22px rgba(15, 23, 42, 0.2), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-layer: 0 16px 32px -14px rgba(15, 23, 42, 0.22);
+
+  --noise-opacity: 0.022;
+  --grid-line: rgba(15, 23, 42, 0.045);
+}
+
+/* Explicit dark mode override */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

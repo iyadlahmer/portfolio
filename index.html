@@ -1,16 +1,92 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iyad Lahmer | Computer Science Student · Aspiring Backend Developer</title>
-    <meta name="description" content="Personal developer portfolio of Iyad Lahmer, a 3rd-year Computer Science student in Algeria focused on backend engineering, Node.js, Express, REST APIs, and software fundamentals." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Iyad Lahmer — Full-Stack Developer, CS Engineer &amp; Technical Content Creator</title>
+    <meta
+      name="description"
+      content="Portfolio of Iyad Lahmer, a Full-Stack Developer, Computer Science Engineer, and Technical Content Creator building resilient web apps, transactional REST APIs, and programmatic CS explainers."
+    />
+    <link rel="canonical" href="https://iyad-lahmer.vercel.app/" />
+    <meta name="theme-color" content="#090d16" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Iyad Lahmer" />
+    <meta property="og:title" content="Iyad Lahmer — Full-Stack Developer &amp; CS Engineer" />
+    <meta
+      property="og:description"
+      content="Explore flagship systems: ORBIT — INFINITY (Next.js App Router &amp; Canvas), Sable &amp; Loom (Full-Stack E-Commerce Monorepo), Vidly (Transactional Node.js API), and Moul-Lcode."
+    />
+    <meta property="og:url" content="https://iyad-lahmer.vercel.app/" />
+    <meta property="og:image" content="https://iyad-lahmer.vercel.app/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Iyad Lahmer — Full-Stack Developer &amp; CS Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer, Computer Science Engineer, and Technical Content Creator. Strict TypeScript, React 19, Node.js, MongoDB &amp; Remotion."
+    />
+    <meta name="twitter:image" content="https://iyad-lahmer.vercel.app/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preconnect & Display-Swap Variable Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FOUC-free theme initialization -->
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('portfolio-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.dataset.theme = stored;
+          } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            document.documentElement.dataset.theme = 'light';
+          } else {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "name": "Iyad Lahmer",
+            "url": "https://iyad-lahmer.vercel.app/",
+            "jobTitle": "Full-Stack Developer & Computer Science Engineer",
+            "description": "Full-Stack Developer, Computer Science Engineer, and Technical Content Creator building full-stack web apps, transactional APIs, and programmatic CS explainers.",
+            "sameAs": [
+              "https://github.com/iyadlahmer",
+              "https://www.linkedin.com/in/lahmer-iyad-a92890293/",
+              "https://instagram.com/iyad.Lahmer"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Iyad Lahmer — Developer Portfolio",
+            "url": "https://iyad-lahmer.vercel.app/"
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="selection:bg-emerald-500/30 selection:text-emerald-200">
+  <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
