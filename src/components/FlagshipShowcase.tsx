@@ -35,7 +35,7 @@ export function FlagshipShowcase() {
         >
           <span className="eyebrow">01 / Flagship Engineering</span>
           <h2 id="flagship-heading" style={{ fontSize: 'var(--text-h2)' }}>
-            Three systems across frontend craft, full-stack monorepos, and transactional backends.
+            Four systems across frontend craft, multilingual commerce, full-stack monorepos, and transactional backends.
           </h2>
         </div>
 

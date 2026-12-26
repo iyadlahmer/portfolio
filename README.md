@@ -16,7 +16,15 @@ High-craft Swiss aerospace editorial landing experience built server-first on Ne
 * **Stack:** Next.js (App Router), React 19, strict TypeScript, Tailwind CSS v4, semantic CSS custom properties, RSC, HTML5 Canvas, native `<dialog>` & constraint validation.
 * **Links:** [Live Demo](https://orbit-infinity.vercel.app) · [GitHub Repo](https://github.com/iyadlahmer/orbit-infinity)
 
-### 02. Sable & Loom (Full-Stack E-Commerce Monorepo)
+### 02. VECTR // 213 (Algerian Streetwear & 58-Wilaya COD Storefront)
+Multilingual (`EN` / `FR` / `AR` RTL) high-conversion e-commerce storefront for Algerian streetwear, Nike Tech Fleece, and TN drops with DZD Cash-on-Delivery across all 58 Wilayas.
+
+* **Role:** High-Conversion Storefront, Logical RTL Architecture & GSAP Telemetry
+* **Highlights:** Pure CSS Logical Properties for zero-hack Arabic RTL mirroring, single typed `products.ts` catalog & Tear-Away Bundle Pass engine, GSAP `ScrollTrigger` 4-layer CAD exploded blueprint, 3D `rotateY(180deg)` Technical Passport cards, accessible Radix UI drawers/modals, and 58-Wilaya Yalidine/ZR COD checkout + WhatsApp dispatch.
+* **Stack:** React 19, strict TypeScript, Vite 8, Tailwind CSS v4, GSAP + ScrollTrigger, Radix UI.
+* **Links:** [Live Demo](https://vectr-213.vercel.app) · [GitHub Repo](https://github.com/iyadlahmer/vectr-213)
+
+### 03. Sable & Loom (Full-Stack E-Commerce Monorepo)
 Production npm-workspaces monorepo pairing a Next.js 16 storefront with a hardened Express & MongoDB replica-set API.
 
 * **Role:** End-to-End Full-Stack Architecture
@@ -24,7 +32,7 @@ Production npm-workspaces monorepo pairing a Next.js 16 storefront with a harden
 * **Stack:** npm workspaces, Next.js 16, React 19, TypeScript, Express, Mongoose, MongoDB, Zod, Argon2, JWT, Vitest, Playwright E2E.
 * **Links:** [Live Demo](https://sable-and-loom-eight.vercel.app) · [GitHub Repo](https://github.com/iyadlahmer/sable-and-loom)
 
-### 03. Vidly (Production Backend & REST API)
+### 04. Vidly (Production Backend & REST API)
 Structured Node.js & Express REST API for movie rentals focused on transactional integrity and observability.
 
 * **Role:** Backend Systems & Transactional Integrity

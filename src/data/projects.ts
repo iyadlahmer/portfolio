@@ -162,8 +162,125 @@ export const FLAGSHIP_PROJECTS: readonly FlagshipProject[] = [
     ],
   },
   {
-    id: 'sable-and-loom',
+    id: 'vectr-213',
     index: '02',
+    name: 'VECTR // 213',
+    category: 'Multilingual Commerce & RTL Engineering',
+    role: 'High-Conversion Storefront, Logical RTL Architecture & GSAP Telemetry',
+    summary:
+      'Production Algerian streetwear & Nike TN drop vault supporting English, French, and Arabic (RTL) with zero physical directional CSS hacks, GSAP ScrollTrigger CAD deconstruction, tear-away bundle passes, and live 58-Wilaya Cash-on-Delivery (DZD) calculation.',
+    highlights: [
+      'Exclusively uses CSS Logical Properties (ms-*, me-*, ps-*, pe-*, start-*, end-*, border-s) for automatic EN / FR / AR (dir="rtl") mirroring and Arabic cursive glyph safety.',
+      'Single strictly typed products.ts domain schema drives category filtering, Tear-Away Bundle Pass savings, DZ213 promo deductions, and 4-layer CAD blueprints.',
+      '58-Wilaya Algerian COD checkout calculates live Yalidine / ZR Stop-Desk vs. doorstep DZD tariffs, validates 05/06/07 mobile numbers, and issues #V213-XXXX receipts or pre-filled WhatsApp manifests.',
+    ],
+    stack: [
+      'React 19',
+      'Strict TypeScript',
+      'Vite 8',
+      'Tailwind CSS v4 (Logical)',
+      'GSAP + ScrollTrigger',
+      'Radix UI Primitives',
+      'EN / FR / AR (RTL)',
+      'Playwright Verified',
+    ],
+    layers: [
+      {
+        id: 'vectr-l4',
+        index: 'L4',
+        label: 'Tactical Vault UI, 3D Flip & CAD Scrub',
+        detail: 'Ripstop quick-size pocket flaps, rotateY(180deg) passports & 4-plane SVG scrub',
+      },
+      {
+        id: 'vectr-l3',
+        index: 'L3',
+        label: 'Zero-Hack Logical RTL (EN / FR / AR)',
+        detail: '0 physical left/right rules, <html lang/dir> sync & Cairo / IBM Plex Arabic',
+      },
+      {
+        id: 'vectr-l2',
+        index: 'L2',
+        label: 'Typed Catalog & 58-Wilaya COD Engine',
+        detail: 'Single products.ts source, dynamic bundle savings & 01–58 Wilaya DZD tariffs',
+      },
+      {
+        id: 'vectr-l1',
+        index: 'L1',
+        label: 'Radix UI Primitives & Split Chunks',
+        detail: 'Accessible Dialog/Tabs/Select, inert backface isolation & 37.8 kB gzipped bundle',
+      },
+    ],
+    preview: {
+      src: '/previews/vectr-storefront.webp',
+      alt: 'VECTR // 213 Algerian streetwear and 58-Wilaya COD storefront preview',
+      domain: 'vectr-213.vercel.app',
+      width: 1440,
+      height: 900,
+    },
+    liveUrl: 'https://vectr-213.vercel.app',
+    githubUrl: 'https://github.com/iyadlahmer/vectr-213',
+    githubLabel: 'View Repo',
+    architectureNotes: [
+      {
+        title: 'Pure CSS Logical Property Mirroring',
+        body: 'Audited across all TSX and CSS modules for zero physical left/right utilities. Switching to Arabic sets dir="rtl" and lang="ar" on <html>, flips slide-over drawers and directional arrows automatically, locks letter-spacing: 0 on Arabic glyphs, and isolates DZD prices, SKUs, and phone inputs inside dir="ltr" tabular-nums spans.',
+      },
+      {
+        title: 'Scoped GSAP MatchMedia & Reduced-Motion Fallbacks',
+        body: 'Scroll-linked CAD layer separation and proxy KPI counters run inside useGSAP({ scope }) with gsap.matchMedia(), animating only transform and opacity while falling back to a stacked Radix Accordion below 768px and instant expanded states under prefers-reduced-motion: reduce.',
+      },
+      {
+        title: '58-Wilaya Algerian COD & Bundle Pass Engine',
+        body: 'Resolves bundle pass discounts dynamically from product IDs in O(1) via a module-level Map, pairs 05/06/07 10-digit mobile validation with regional Stop-Desk (450–750 DZD) and Home Delivery (700–1,100 DZD) rates across 01 Adrar to 58 El Meniaa, and lazy-loads modal chunks via Rolldown manual chunking.',
+      },
+    ],
+    snippets: [
+      {
+        label: 'Dynamic Bundle Savings Resolver',
+        filename: 'src/data/products.ts',
+        runtime: 'TypeScript 5.9 · Strict',
+        code: `const PRODUCT_BY_ID = new Map<string, Product>(PRODUCTS.map((p) => [p.id, p]));
+
+export const FIT_BUNDLES: ResolvedFitBundle[] = RAW_FIT_BUNDLES.map((b) => {
+  const products = b.productIds
+    .map((pid) => PRODUCT_BY_ID.get(pid))
+    .filter((p): p is Product => Boolean(p));
+  const retailTotalDzd = products.reduce((sum, item) => sum + item.priceDzd, 0);
+  const savingsDzd = Math.max(0, retailTotalDzd - b.bundlePriceDzd);
+  return { ...b, products, retailTotalDzd, savingsDzd };
+});`,
+      },
+      {
+        label: 'Scoped GSAP CAD Blueprint Scrub',
+        filename: 'src/components/ExplodedViewSection.tsx',
+        runtime: 'TypeScript · GSAP ScrollTrigger',
+        code: `useGSAP(
+  () => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      ScrollTrigger.create({
+        trigger: stageRef.current,
+        start: 'top 78%',
+        end: 'bottom 45%',
+        scrub: 0.5,
+        onUpdate: (self) => {
+          if (!manualOverrideRef.current) {
+            setExplodePct(Math.round(15 + self.progress * 85));
+          }
+        },
+      });
+    });
+    mm.add('(prefers-reduced-motion: reduce)', () => setExplodePct(100));
+    return () => mm.revert();
+  },
+  { scope: sectionRef, dependencies: [specimen] }
+);`,
+      },
+    ],
+  },
+  {
+    id: 'sable-and-loom',
+    index: '03',
     name: 'Sable & Loom',
     category: 'Full-Stack Systems & Monorepo',
     role: 'End-to-End Full-Stack Architecture',
@@ -273,7 +390,7 @@ export const FLAGSHIP_PROJECTS: readonly FlagshipProject[] = [
   },
   {
     id: 'vidly',
-    index: '03',
+    index: '04',
     name: 'Vidly',
     category: 'Backend Engineering & REST API',
     role: 'Backend Systems & Transactional Integrity',
